@@ -1,0 +1,8 @@
+# Presentation Layer (L6) — Unicode Homograph Inspection
+# Only ONE of these two domains is ASCII. Can you tell which one?
+# Try running: python3 -c "for l in open('lookalike_domains.txt'): print(l.strip(), [hex(ord(c)) for c in l.strip()])"
+
+https://apple.com
+https://аpple.com
+https://paypal.com
+https://pаypal.com

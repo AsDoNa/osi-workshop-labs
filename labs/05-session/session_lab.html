@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Layer 5 Lab — Session Cookie Replay</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.5; color: #1a1a1a; }
+    .card { border: 1px solid #d0d7de; border-radius: 8px; padding: 20px; margin: 16px 0; background: #f8f9fa; }
+    .admin { border-color: #1a7f37; background: #dafbe1; }
+    .guest { border-color: #cf222e; background: #ffebe9; }
+    code { background: #eaeef2; padding: 2px 6px; border-radius: 4px; }
+    input, button { padding: 8px 12px; font-size: 14px; margin-top: 8px; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Layer 5 (Session) — Cookie Replay Lab</h1>
+  <p>HTTP is stateless: once you log in, the server hands you a <code>session_id</code> token. Whoever presents that token <strong>is</strong> you.</p>
+
+  <div id="status" class="card guest"></div>
+
+  <div class="card">
+    <h3>Your Task</h3>
+    <ol>
+      <li>Open <code>l5_session_cookie.pcap</code> (Wireshark or browser pcap viewer) and find Alice's stolen <code>session_id</code> cookie.</li>
+      <li>Either set it via <strong>Browser DevTools</strong> (Console: <code>localStorage.setItem('session_id', '...')</code>) or paste it below to simulate replaying the stolen cookie.</li>
+      <li>Observe that you never needed Alice's password or MFA!</li>
+    </ol>
+    <input id="tokenInput" type="text" placeholder="Paste stolen session_id here..." size="34" />
+    <button onclick="applyToken()">Replay Session Token</button>
+    <button onclick="clearToken()">Log Out / Clear</button>
+  </div>
+
+  <div class="card">
+    <h3>Stretch Question</h3>
+    <p>Why do real sites add <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite=Lax</code> to session cookies? Which of those three would have stopped an Evil Twin from sniffing this cookie over HTTP?</p>
+  </div>
+
+  <script>
+    const VALID_STOLEN_TOKEN = "ADMIN_SESSION_7741B";
+
+    function render() {
+      const token = localStorage.getItem("session_id") || "";
+      const box = document.getElementById("status");
+      if (token === VALID_STOLEN_TOKEN) {
+        box.className = "card admin";
+        box.innerHTML = "<h2>Authenticated as: Alice (Role: ADMIN)</h2><p>Account Balance: <strong>$9,500</strong> — Logged in purely via replayed session token <code>" + token + "</code>. No password entered!</p>";
+      } else {
+        box.className = "card guest";
+        box.innerHTML = "<h2>Status: Not Logged In (Guest)</h2><p>Current <code>session_id</code>: <code>" + (token || "(none)") + "</code></p>";
+      }
+    }
+
+    function applyToken() {
+      const val = document.getElementById("tokenInput").value.trim();
+      localStorage.setItem("session_id", val);
+      render();
+    }
+
+    function clearToken() {
+      localStorage.removeItem("session_id");
+      document.getElementById("tokenInput").value = "";
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

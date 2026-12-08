@@ -1,0 +1,16 @@
+# Layer 1 (Physical) — Room Wi-Fi Scan Dump
+# Captured in the workshop room during the Evil Twin demo.
+# Compare SSID, BSSID (MAC), Signal (RSSI in dBm — closer to 0 is stronger), Channel, and Security.
+
+SSID                     BSSID               RSSI (dBm)  CHANNEL  SECURITY          VENDOR (OUI)
+--------------------------------------------------------------------------------------------------------
+Workshop_Guest_WiFi      00:11:22:33:44:55   -68 dBm     6        WPA2-PSK (AES)    Cisco Systems
+Workshop_Guest_WiFi      de:ad:be:ef:00:99   -31 dBm     6        OPEN (None)       Alfa / Generic USB
+Venue_Staff_5G           3c:22:fb:88:10:01   -72 dBm     36       WPA3-SAE          Aruba Networks
+CoffeeShop_Free          f4:f2:6d:19:aa:02   -81 dBm     11       WPA2-PSK (AES)    TP-Link
+eduroam                  00:11:22:33:44:56   -69 dBm     6        WPA2-Enterprise   Cisco Systems
+
+# Questions:
+# 1. Which BSSID is the Evil Twin?
+# 2. Give THREE clues that expose it (signal strength, security, and vendor OUI).
+# 3. Why does a stronger RSSI (-31 dBm vs -68 dBm) matter right after a Layer 2 deauth attack?
